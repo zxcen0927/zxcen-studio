@@ -1,0 +1,12 @@
+# Local exports and authoring artifacts
+/dist/
+/screenshots/
+/comparisons/
+/docs/
+/.openai/
+/zxcen-studio-deploy.zip
+/studio-permanent-qr.png
+/studio-share-qr.png
+/studio-share-qr.gif
+/studio-share-qr.svg
+/瑞幸咖啡四页低保真.png

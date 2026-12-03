@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {sectionDimensions,monitorDepth} from '../sections.mjs';
+test('platform and desktop retain existing support heights',()=>{let d=sectionDimensions();assert.equal(d.platformTop,.11);assert.equal(d.tableTop,1.765);assert.ok(d.wallThickness<d.tableThickness);assert.ok(d.platformThickness<d.tableThickness)});
+test('monitor edges remain thin and center deepens smoothly',()=>{let d=sectionDimensions();assert.ok(monitorDepth(0,0)>monitorDepth(1,0));assert.ok(monitorDepth(1,0)<=.045);assert.ok(monitorDepth(.9,0)<monitorDepth(.5,0));assert.ok(d.keyboardRear>d.keyboardFront)});
