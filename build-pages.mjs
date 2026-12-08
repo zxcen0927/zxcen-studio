@@ -9,7 +9,7 @@ const args = process.argv.slice(2);
 const outputArg = args.indexOf('--output');
 export const outputDir = path.resolve(root, outputArg >= 0 ? args[outputArg + 1] : 'dist-pages');
 export const siteMedia = [
-  ...['butterfly','fanxiangyin','fight','laoda','nvzidangjia','scene1','scene2','scene3'].map(name => ({source:`assets/films/${name}.mp4`, output:`assets/films/${name}.mp4`, kind:'video'})),
+  ...['butterfly','fanxiangyin','fight','laoda','liaozhai','nvzidangjia','scene1','scene2','scene3'].map(name => ({source:`assets/films/${name}.mp4`, output:`assets/films/${name}.mp4`, kind:'video'})),
   ...['depth','expression','multimodal','seedance'].map(name => ({source:`assets/notebook/${name}.mp4`, output:`assets/notebook/${name}.mp4`, kind:'video'})),
   {source:'assets/profile/headphones-audio.wav',output:'assets/profile/headphones-audio.mp3',kind:'audio'}
 ];

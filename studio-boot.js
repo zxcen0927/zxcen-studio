@@ -36,7 +36,7 @@ action.addEventListener('click', () => {
     document.dispatchEvent(new Event('enter-studio'));
     typeStudioLabels();
     boot.classList.add('boot-out');
-    setTimeout(() => boot.close(), reduce ? 0 : 280);
+    setTimeout(() => { boot.close(); document.dispatchEvent(new Event('studio-visible')); }, reduce ? 0 : 280);
     return;
   }
   if (phase !== 'off') return;
