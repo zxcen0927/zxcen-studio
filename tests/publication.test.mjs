@@ -6,9 +6,10 @@ import { siteFiles, siteMedia } from '../build-pages.mjs';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 
-test('startup and WebGL failure both expose the direct works entry', () => {
-  assert.match(html, /href="works\.html"[^>]*class="direct-works"|class="direct-works"[^>]*href="works\.html"/);
-  assert.match(html, /scene-error[\s\S]*?href="works\.html"/);
+test('the 3D studio has no standalone direct works entry', () => {
+  assert.doesNotMatch(html, /直接看作品|直接查看作品|direct-works|portfolio-entry|href="works\.html"/);
+  assert.match(html, /id="scene"/);
+  assert.match(html, /id="error"/);
 });
 
 test('the standalone works page has user-controlled, inline mobile media', async () => {
