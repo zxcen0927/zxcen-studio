@@ -437,3 +437,12 @@ body > main .explore-ui{top:clamp(22px,5vh,48px)}
     padding-right: 4px;
   }
 }
+
+/* Direct, accessible route for visitors who prefer a conventional portfolio. */
+.portfolio-entry{position:fixed;z-index:4;top:24px;right:6%}
+.portfolio-entry a,.studio-boot .direct-works{display:inline-flex;align-items:center;gap:12px;background:#f5f0e8;color:#623e4e;border:1px solid #d8c8bd;border-radius:4px;padding:11px 16px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 18px #22182118}
+.portfolio-entry a:hover,.studio-boot .direct-works:hover{background:#fff}
+.studio-boot .direct-works{width:100%;justify-content:space-between;margin-top:12px;background:#171616;color:#fff;border-color:#777}
+.studio-boot .direct-works small{font-weight:400;color:#d6d0c8;margin-left:auto}
+.scene-error a{display:inline-block;margin-left:8px;color:#5d3d4c;font-weight:700}
+@media(max-width:700px){.portfolio-entry{top:12px;right:5%}.portfolio-entry a{padding:10px 12px;font-size:12px}}
