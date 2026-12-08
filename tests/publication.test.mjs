@@ -35,6 +35,19 @@ test('selecting a film never starts playback without the visitor pressing play',
   assert.match(app, /headphonesAudio\.play\s*\(/);
 });
 
+test('studio photographs render independently of mobile scene lighting', () => {
+  assert.match(app, /screenMat=new THREE\.MeshBasicMaterial\(\{map:screenTexture,[^}]*toneMapped:false/);
+  assert.match(app, /notebookSnapshot[\s\S]*?map\.colorSpace=THREE\.SRGBColorSpace;[\s\S]*?new THREE\.MeshBasicMaterial\(\{map,[^}]*toneMapped:false/);
+  assert.match(app, /notebookPortrait[\s\S]*?new THREE\.MeshBasicMaterial\(\{map,alphaTest:\.35,side:THREE\.DoubleSide,toneMapped:false\}/);
+});
+
+test('studio entry animates from a distant framing to the normal camera view', () => {
+  assert.match(app, /startupCameraPosition/);
+  assert.match(app, /controls\.maxDistance=40/);
+  assert.match(app, /moveCamera\(studioCameraPosition/);
+  assert.match(app, /controls\.maxDistance=17/);
+});
+
 test('Pages workflow checks out LFS and deploys the curated package', async () => {
   const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
   assert.match(workflow, /lfs:\s*true/);
