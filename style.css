@@ -228,6 +228,17 @@ body{background:radial-gradient(ellipse at 58% 56%,#f5f4f2 6%,#e2e1e1 61%,#cfced
 body.computer-focused #scene canvas:not(.focus-reveal){filter:none}
 .paper-veil{opacity:.37}
 
+/* Soft studio grain, bloom, and a crisp lens that follows the desktop pointer. */
+#scene canvas:not(.focus-reveal){filter:saturate(.9) contrast(.98) blur(.78px)}
+body.computer-focused #scene canvas:not(.focus-reveal){filter:none}
+.paper-veil{z-index:1;opacity:.43}
+.paper-veil::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 43%,rgba(255,239,219,.16),transparent 58%);mix-blend-mode:screen}
+#scene::after{z-index:2}
+#scene .focus-glow{position:absolute;z-index:3;width:320px;height:320px;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(255,226,180,.22) 0,rgba(255,218,188,.11) 34%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;filter:blur(3px);transition:opacity .2s ease}
+#scene .focus-glow.visible{opacity:1}
+#scene canvas.focus-reveal{z-index:4;width:260px;height:260px;filter:none;mask-image:radial-gradient(circle,#000 25%,rgba(0,0,0,.94) 42%,transparent 72%);-webkit-mask-image:radial-gradient(circle,#000 25%,rgba(0,0,0,.94) 42%,transparent 72%);transition:opacity .2s ease}
+@media(prefers-reduced-motion:reduce){#scene .focus-glow,#scene canvas.focus-reveal{transition:none}}
+
 .studio-boot{
   position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
   border:0;padding:24px;color:#ffefd7;background:#211719;

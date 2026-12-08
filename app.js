@@ -642,11 +642,12 @@ focusStudioObject(obj,action,name==='文件夹与眼动实验');}}});renderer.do
 // Dreamlike colored-pencil finish: deterministic paper grain over the 3D canvas only.
 const pigment=document.createElement('canvas');pigment.width=192;pigment.height=192;const pc=pigment.getContext('2d');const pixels=pc.createImageData(192,192);let seed=74291;for(let i=0;i<pixels.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const v=(seed>>>24);pixels.data[i]=113;pixels.data[i+1]=91;pixels.data[i+2]=116;pixels.data[i+3]=v<95?Math.floor((95-v)*.30):0;}pc.putImageData(pixels,0,0);const paperVeil=document.createElement('div');paperVeil.className='paper-veil';paperVeil.style.backgroundImage=`url(${pigment.toDataURL()})`;$('scene').appendChild(paperVeil);const tinted=new Set();scene.traverse(o=>{if(!o.isMesh||!o.material)return;for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(tinted.has(m)||!m.color||m.transparent||m.map||m.isShadowMaterial)continue;tinted.add(m);const l=m.color.r*.2126+m.color.g*.7152+m.color.b*.0722;const tone=new THREE.Color(l<.18?'#434247':l<.48?'#a19c98':'#e7e5e1');m.color.lerp(tone,l<.18?.32:.20);if('roughness'in m&&!m.clearcoat)m.roughness=Math.max(m.roughness,.8);}});
 // A small, pointer-transparent copy reveals the current frame without changing picking or camera controls.
-const revealSize=220,revealScale=Math.min(devicePixelRatio,1.5),reveal=document.createElement('canvas');
-reveal.className='focus-reveal';reveal.setAttribute('aria-hidden','true');reveal.width=reveal.height=Math.round(revealSize*revealScale);$('scene').insertBefore(reveal,paperVeil);
+const revealSize=260,revealScale=renderer.getPixelRatio(),glowSize=320,reveal=document.createElement('canvas'),focusGlow=document.createElement('div');
+focusGlow.className='focus-glow';focusGlow.setAttribute('aria-hidden','true');$('scene').appendChild(focusGlow);
+reveal.className='focus-reveal';reveal.setAttribute('aria-hidden','true');reveal.width=reveal.height=Math.round(revealSize*revealScale);$('scene').appendChild(reveal);
 const revealContext=reveal.getContext('2d');let revealPoint=null;
-renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const rect=renderer.domElement.getBoundingClientRect();revealPoint={x:e.clientX-rect.left,y:e.clientY-rect.top};reveal.style.left=`${revealPoint.x-revealSize/2}px`;reveal.style.top=`${revealPoint.y-revealSize/2}px`;reveal.classList.add('visible')});
-renderer.domElement.addEventListener('pointerleave',()=>{revealPoint=null;reveal.classList.remove('visible')});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const rect=renderer.domElement.getBoundingClientRect();revealPoint={x:e.clientX-rect.left,y:e.clientY-rect.top};reveal.style.left=`${revealPoint.x-revealSize/2}px`;reveal.style.top=`${revealPoint.y-revealSize/2}px`;focusGlow.style.left=`${revealPoint.x-glowSize/2}px`;focusGlow.style.top=`${revealPoint.y-glowSize/2}px`;reveal.classList.add('visible');focusGlow.classList.add('visible')});
+renderer.domElement.addEventListener('pointerleave',()=>{revealPoint=null;reveal.classList.remove('visible');focusGlow.classList.remove('visible')});
 function animate(){requestAnimationFrame(animate);
 if(coverMotion){
   const motion=coverMotion;
