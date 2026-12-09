@@ -681,16 +681,17 @@ notebookDialog.setAttribute('aria-labelledby','notebook-heading');
 notebookDialog.innerHTML=`
 <div class="film-panel notebook-panel">
   <header class="film-header notebook-header">
-    <div><p class="film-kicker">PROJECT NOTEBOOK / 项目档案</p><h2 id="notebook-heading">项目经历</h2><p class="film-intro">研究、AI影像与文化内容创作</p></div>
+    <div><p class="film-kicker">PROJECT NOTEBOOK / 项目档案</p><h2 id="notebook-heading">项目经历</h2><p class="film-intro">研究、AI影像、文化设计与校园实践</p></div>
     <button class="film-close" type="button" aria-label="关闭项目本">×</button>
   </header>
   <section class="notebook-entry">
-    <div class="notebook-entry-heading"><p class="film-kicker">01 / RESEARCH</p><h3>眼动实验</h3><p class="notebook-subtitle">社交媒体与身体意象</p></div>
+    <div class="notebook-entry-heading"><p class="film-kicker">01 / RESEARCH</p><h3>社交媒体女性身体焦虑与社会比较研究</h3><p class="notebook-subtitle">眼动仪实验 · 项目统筹与实验执行</p></div>
     <div class="notebook-entry-content">
       <div class="notebook-copy">
-        <article class="notebook-detail"><h4>研究关注</h4><p>围绕女性浏览社交媒体身体形象内容的情境，结合眼动记录与观看前后问卷，了解视觉注意、社会比较方式与身体意象之间的联系。</p></article>
-        <article class="notebook-detail"><h4>我的参与</h4><p>参与实验方案讨论与被试招募，负责现场接待、流程说明和实验引导，协助受试者完成眼动仪实验及配套问卷采集。</p></article>
-        <article class="notebook-detail"><h4>项目进展</h4><p>团队共招募并完成 100 名被试的实验数据采集，已获得实验结果。研究成果正推进后续整理，论文计划投稿至 SSCI 收录的心理学期刊。</p></article>
+        <article class="notebook-detail"><h4>研究问题</h4><p>聚焦当代女性观看社交媒体身体图像时的社会比较现象，考察不同身体理想内容如何影响观看者的注意分配、自我比较与身体感受。</p></article>
+        <article class="notebook-detail"><h4>实验设计与执行</h4><p>负责实验方案与实施流程，独立招募 100 名被试并完成全部实验数据采集；承担被试沟通、现场流程说明、眼动仪操作引导及配套数据记录，确保实验环节按统一规范推进。</p></article>
+        <article class="notebook-detail"><h4>VibeCoding 辅助工具</h4><p>运用 VibeCoding 开发两款实验辅助小程序，支持数据筛选与 AOI 绘图检查，并自动识别不规范操作、提供纠正提示，优化实验流程与数据质量。</p></article>
+        <article class="notebook-detail"><h4>项目推进</h4><p>从研究问题梳理、方案设计到现场实施、数据质量检查，推动实验完整落地，形成从研究执行到数据整理的工作闭环，为后续分析与成果整理打下基础。</p></article>
       </div>
       <div class="design-gallery notebook-posters notebook-media"><a class="design-image" href="assets/notebook/eye-aoi.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/notebook/eye-aoi.jpg" alt="兴趣区（AOI）划分示意"><span>兴趣区（AOI）划分示意 ↗</span></a><a class="design-image" href="assets/notebook/eye-recruitment.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/notebook/eye-recruitment.jpg" alt="被试招募海报"><span>被试招募海报 ↗</span></a><a class="design-image" href="assets/notebook/eye-schedule.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/notebook/eye-schedule.jpg" alt="实验排期与通知（已脱敏）"><span>实验排期与通知（已脱敏） ↗</span></a></div>
     </div>
@@ -727,6 +728,17 @@ notebookDialog.innerHTML=`
         <article class="notebook-detail"><h4>作品展示</h4><p>下方呈现校园招募、学习活动与讲座宣传等不同场景的代表设计，展示从信息梳理到图文落地的内容与视觉协作过程。</p></article>
       </div>
       <div class="design-gallery notebook-posters notebook-media">${notebookPosterMarkup}</div>
+    </div>
+  </section>
+  <section class="notebook-entry">
+    <div class="notebook-entry-heading"><p class="film-kicker">05 / CAMPUS LEADERSHIP &amp; PROGRAMS</p><h3>在校组织与活动项目</h3><p class="notebook-subtitle">西南财经大学 · 组织联络与项目执行</p></div>
+    <div class="notebook-entry-content">
+      <div class="notebook-copy">
+        <article class="notebook-detail"><h4>党建指导站联络</h4><p>担任西南财经大学柳林校区党建指导站联络人，负责学院本科生、研究生党建工作的沟通协调与组织联络，做好工作信息传达、需求反馈和事务衔接，协助保持学院师生与指导站之间的协作顺畅。</p></article>
+        <article class="notebook-detail"><h4>教育研究部管理</h4><p>担任大学生创新创业俱乐部教育研究部部长，负责大学生创新创业项目管理与鲲鹏班课程策划，围绕项目推进和课程安排统筹部门工作，将策划事项落实到具体执行环节。</p></article>
+        <article class="notebook-detail"><h4>“路演慧说话”系列活动</h4><p>策划并组织系列活动，负责活动主题与流程安排、前期宣传及现场主持，串联筹备和活动执行各环节，积累了面向校园受众开展项目交流活动的实践经验。</p></article>
+        <article class="notebook-detail"><h4>创业圆桌派合作执行</h4><p>参与俱乐部与温江区人社局合作的创业圆桌派，承担嘉宾对接、活动组织与现场执行，配合推进合作沟通和活动落地，锻炼跨团队协作与现场统筹能力。</p></article>
+      </div>
     </div>
   </section>
 </div>`;
