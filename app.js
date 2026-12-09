@@ -13,7 +13,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled
 $('scene').appendChild(renderer.domElement); $('loading').hidden=true;
 const studioCameraPosition=new THREE.Vector3(6.8,5.85,8.4), startupCameraPosition=new THREE.Vector3(22.44,19.3,27.72);
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(44,1,.1,100); camera.position.copy(startupCameraPosition);
-const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1.25,0); controls.enableDamping=true; controls.dampingFactor=.075; controls.minDistance=5.5; controls.maxDistance=40; controls.minPolarAngle=.23; controls.maxPolarAngle=Math.PI/2-.09; controls.enablePan=true; controls.screenSpacePanning=true; controls.enabled=false; controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN}; controls.update();
+const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1.25,0); controls.enableDamping=true; controls.dampingFactor=.075; controls.minDistance=4; controls.maxDistance=80; controls.minPolarAngle=.12; controls.maxPolarAngle=Math.PI/2-.035; controls.enablePan=true; controls.screenSpacePanning=true; controls.enabled=false; controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN}; controls.update();
 scene.add(new THREE.HemisphereLight(0xf7f7f3,0x9a9ba1,.52)); const sun=new THREE.DirectionalLight(0xfff7ef,2.42); sun.position.set(-4.5,10,5); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.5,far:30}); sun.shadow.bias=-.0002; sun.shadow.normalBias=.025; sun.shadow.radius=.65; scene.add(sun); const fill=new THREE.DirectionalLight(0xf6dfcd,.24); fill.position.set(6,6,-4); scene.add(fill);
 // A small procedural softbox environment supplies broad reflections; it is not rendered as the background.
 const studioEnvironment=new THREE.Scene();studioEnvironment.background=new THREE.Color('#9da49c');function softbox(w,h,color,x,y,z,ry=0,rx=0){const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));panel.position.set(x,y,z);panel.rotation.set(rx,ry,0);studioEnvironment.add(panel)}softbox(6,5,'#fffaf0',-5,5,4,.7,-.35);softbox(5,4,'#d5ded8',5,3,-4,-.8,-.15);softbox(8,8,'#e0e4dc',0,8,0,0,Math.PI/2);const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(studioEnvironment,0).texture;pmrem.dispose();scene.environmentIntensity=.34;
@@ -25,8 +25,7 @@ const objects=[]; function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mes
 // Soft contact shading supports the real shadow map without adding lights or postprocessing.
 const shadowCanvas=document.createElement('canvas'); shadowCanvas.width=128; shadowCanvas.height=128; const shadowContext=shadowCanvas.getContext('2d'); const gradient=shadowContext.createRadialGradient(64,64,4,64,64,64); gradient.addColorStop(0,'rgba(38,42,38,.38)'); gradient.addColorStop(.42,'rgba(38,42,38,.18)'); gradient.addColorStop(1,'rgba(38,42,38,0)'); shadowContext.fillStyle=gradient; shadowContext.fillRect(0,0,128,128); const contactTexture=new THREE.CanvasTexture(shadowCanvas); contactTexture.colorSpace=THREE.SRGBColorSpace; const contactMaterial=new THREE.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false,opacity:.36,polygonOffset:true,polygonOffsetFactor:-1}); const tightContact=contactMaterial.clone();tightContact.opacity=.57;function contact(x,z,w,d,y,material=contactMaterial){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);scene.add(mesh)}
 contact(-1.75,-.57,1.15,.78,1.767); contact(0,.02,1.8,.75,1.768); contact(-1.78,.33,1.1,.9,1.769); contact(1.7,.17,1.45,1.05,1.77); contact(1.67,-.8,1.25,.9,1.771); contact(-2.5,-1.1,.72,.65,1.772); contact(3.05,-1.9,.72,.72,.112,tightContact); for(const x of [-2.35,2.35])for(const z of [-1.25,.6]) contact(x,z,.32,.32,.114,tightContact); for(const c of casterPositions())for(const lateral of [-.05,.05])contact(c.x+Math.cos(c.angle)*lateral,c.z-Math.sin(c.angle)*lateral,.15,.15,.115,tightContact);
-// Light open plinth and a partial back wall.
-box(4.0,1.2,sections.wallThickness,ivory,-1.55,2.25,-2.84).castShadow=false; box(1.7,1.42,sections.wallThickness,ivory,2.0,2.48,-1.56).castShadow=false; const supportMat=mat('#8c958d',.76,.16);for(const x of [-2.5,-.1])box(.035,.045,1.27,supportMat,x,1.69,-2.22).castShadow=false;
+// Keep the office open on every side so the surrounding camera never hits a room boundary.
 // Table and tapered legs.
 const tabletopMat=new THREE.MeshStandardMaterial({color:'#493f38',roughness:.83,normalMap:plasticMaps.normalMap,normalScale:new THREE.Vector2(.06,.06),roughnessMap:plasticMaps.roughnessMap});
 // The wide corner radius shapes the tabletop in plan; the much smaller bevel keeps its edge slim.
@@ -457,7 +456,7 @@ for (const part of cam.children) part.position.sub(cameraFoot);
 cam.position.copy(cameraFoot);
 cam.scale.setScalar(.86);
 
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({color:'#27242d',opacity:.59}));floor.rotation.x=-Math.PI/2;floor.position.y=sections.platformTop-.002;floor.receiveShadow=true;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.ShadowMaterial({color:'#27242d',opacity:.59}));floor.rotation.x=-Math.PI/2;floor.position.y=sections.platformTop-.002;floor.receiveShadow=true;scene.add(floor);
 function resize(){const rect=$('scene').getBoundingClientRect();renderer.setSize(rect.width,rect.height);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix()} window.addEventListener('resize',resize);resize();
 let exploring=false,down=null,timer;function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
 let computerMode='world',cameraMotion=null,previousView=null;
@@ -652,7 +651,7 @@ if(coverMotion){
   const t=motion.duration?Math.min(1,(performance.now()-motion.start)/motion.duration):1;
   coverHinge.rotation.z=THREE.MathUtils.lerp(motion.from,motion.angle,t*t*(3-2*t));
   if(t===1){coverMotion=null;motion.done()}
-}if(cameraMotion){const m=cameraMotion,t=m.duration?Math.min(1,(performance.now()-m.start)/m.duration):1,e=m.easing==='out'?1-Math.pow(1-t,3):t*t*(3-2*t);camera.position.lerpVectors(m.fromPos,m.toPos,e);controls.target.lerpVectors(m.fromTarget,m.toTarget,e);camera.lookAt(controls.target);if(t===1){cameraMotion=null;m.done()}}else if(controls.enabled){controls.target.x=THREE.MathUtils.clamp(controls.target.x,-2.2,2.2);controls.target.y=THREE.MathUtils.clamp(controls.target.y,.55,2.7);controls.target.z=THREE.MathUtils.clamp(controls.target.z,-1.6,1.6);controls.update()}renderer.render(scene,camera)}animate();
+}if(cameraMotion){const m=cameraMotion,t=m.duration?Math.min(1,(performance.now()-m.start)/m.duration):1,e=m.easing==='out'?1-Math.pow(1-t,3):t*t*(3-2*t);camera.position.lerpVectors(m.fromPos,m.toPos,e);controls.target.lerpVectors(m.fromTarget,m.toTarget,e);camera.lookAt(controls.target);if(t===1){cameraMotion=null;m.done()}}else if(controls.enabled){controls.update()}renderer.render(scene,camera)}animate();
 
 
 
