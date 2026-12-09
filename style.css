@@ -443,7 +443,7 @@ body > main .explore-ui{top:clamp(22px,5vh,48px)}
   margin: 0 0 8px;
   color: var(--notebook-accent);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 400;
 }
 .notebook-detail p {
   margin: 0;
